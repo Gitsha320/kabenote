@@ -1,4 +1,4 @@
-# かべノート (kabenote.pages.dev → 将来 kabenote.com)
+# かべノート (https://kabenote.com、旧 kabenote.pages.dev は301で転送)
 
 年収の壁トラッカー（2026年分）。Static site on Cloudflare Workers static assets. No build step.
 

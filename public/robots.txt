@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kabenote.pages.dev/sitemap.xml
-Sitemap: https://kabenote.pages.dev/sitemap.txt
+Sitemap: https://kabenote.com/sitemap.xml
+Sitemap: https://kabenote.com/sitemap.txt
