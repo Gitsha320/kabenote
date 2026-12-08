@@ -51,12 +51,40 @@ BOOKS = [
 ]
 BOOK_LEAD = '会計ソフトを使わずに自分で申告書を書くなら、その年の分に合わせた本が1冊あると安心です。2026年分（2027年3月15日締切）に対応した版です。'
 
+# 「年末に選びやすい返礼品」の一覧（id, 名前, 種類, 色のクラス, ひとこと）
+PICKS = [
+  ('f152277-tainai:10000168', '新潟県胎内市　新潟県産コシヒカリ（無洗米）', '常温', 'c-rice', '量と定期便を選べます。常温で置けるので、受け取りの日を気にしなくていいお米です'),
+  ('f016918-betsukai:10003150', '北海道別海町　ホタテ（訳あり・不揃い）', '冷凍', 'c-hotate', '大きさがそろっていない分、量が多めです。冷凍庫の空きを先に確認してください'),
+  ('f222101-fuji:10000384', '静岡県富士市　トイレットペーパー ダブル', '日用品', 'c-paper', 'どうせ買う日用品なので、選ぶのに迷いません。かさばるので置き場所だけ確保を'),
+  ('f016918-betsukai:10000337', '北海道別海町　いくら醤油漬け', '冷凍', 'c-ikura', 'お正月に食べたいなら、商品ページで発送の時期を確認してから'),
+  ('f272132-izumisano:10009508', '大阪府泉佐野市　ソフトパックティッシュ', '日用品', 'c-tissue', '箱なしで、しまう場所をとらないティッシュです'),
+  ('f402052-iizuka:10000315', '福岡県飯塚市　鉄板焼ハンバーグ デミソース', '冷凍', 'c-hamb', '温めるだけで食べられるので、忙しい年末年始に助かります'),
+]
+
 def furusato():
     f = os.path.join(PUB, 'furusato/index.html'); s = clean(open(f, encoding='utf-8').read())
     anchor = '<p class="pr-l"><a href="https://rpx.a8.net'
     i = s.index('<aside class="pr"'); j = s.index(anchor, i)
     s = s[:j] + items_html('furu', FURU, '寄付額') + '\n    ' + s[j:]
-    open(f, 'w', encoding='utf-8').write(s); print('furusato', len(FURU))
+    # 楽天ふるさと納税のトップへのリンク（ページにあるものをそのまま使う。計測用の画像は1つだけにする）
+    m = re.search(r'<p class="pr-l">(<a href="https://rpx\.a8\.net[^"]*" rel="nofollow sponsored">)[^<]*</a>', s)
+    a = m.group(1)
+    # 記事上部：締切までの日数と、楽天ふるさと納税へのリンク
+    top = ('<!--pr:furutop--><aside class="dl-band" id="dlBand" aria-label="広告">'
+           '<p class="dl-t"><span class="pr-tag">PR</span>2026年分の寄付は<b>12月31日 23:59</b>の決済まで<span class="dl-days" id="dlDays">あと何日</span></p>'
+           f'<p class="dl-l">{a}楽天ふるさと納税で返礼品を見る</a><a class="dl-sub" href="#nenmatsu">年末の注意点を先に読む</a></p>'
+           '</aside><!--/pr:furutop-->')
+    s = s.replace('<!--slot:furutop-->', '<!--slot:furutop-->' + top, 1)
+    # 記事末尾：返礼品の一覧と、楽天ふるさと納税へのリンク
+    li = ''.join(
+        f'<li class="pk {c}"><span class="pk-tag">{tag}</span><a href="{html.escape(ITEMS[i]["url"])}" rel="nofollow sponsored noopener" target="_blank">{name}</a>'
+        f'<span class="pk-amt">寄付額 {yen(ITEMS[i]["price"])}<small>（{jdate(ITEMS[i]["at"])}時点）</small></span><span class="pk-note">{note}</span></li>'
+        for i, name, tag, c, note in PICKS)
+    px = ITEMS[PICKS[0][0]]['px']
+    pick = (f'<!--pr:furupick--><ul class="pk-ls">{li}</ul><img border="0" width="1" height="1" src="{html.escape(px)}" alt="" class="px">'
+            f'<p class="pr-l pk-cta">{a}ほかの返礼品も楽天ふるさと納税で探す</a></p><!--/pr:furupick-->')
+    s = s.replace('<!--slot:furupick-->', '<!--slot:furupick-->' + pick, 1)
+    open(f, 'w', encoding='utf-8').write(s); print('furusato', len(FURU), len(PICKS))
 
 def nencho():
     f = os.path.join(PUB, 'nencho/index.html'); s = clean(open(f, encoding='utf-8').read())
@@ -107,6 +135,9 @@ def furusato_kiji():
         open(f, 'w', encoding='utf-8').write(s); print(path)
 
 if __name__ == '__main__':
+    import sys
+    if sys.argv[1:] == ['furusato']:
+        furusato(); sys.exit()
     furusato(); nencho(); furusato_kiji()
     books('fukugyo/index.html', '  ')
     books('kiji/fukugyo-keihi/index.html', '    ')
