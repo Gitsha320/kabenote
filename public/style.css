@@ -378,3 +378,10 @@ details.more[open] summary{margin-bottom:10px}
 .gk-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:baseline}
 .gk-leg b{color:var(--ink);font-family:var(--f-num)}
 .gk-calc select:disabled{opacity:.45}
+.gk-shop{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}
+.gk-shop-h{margin:0;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.gk-btn{display:block;text-align:center;font-weight:700;text-decoration:none;border-radius:10px;padding:11px 12px}
+.gk-rak{background:#BF0000;color:#fff}
+.gk-rak:hover{filter:brightness(1.08)}
+.gk-sub{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.gk-shop.en .amz-chip.on::before{content:"Your range "}

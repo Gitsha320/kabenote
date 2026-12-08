@@ -87,6 +87,8 @@
     var v = $("verdict");
     v.className = "verdict " + (key === "ok" || key === "next" ? "ok" : key === "low" ? "near" : "over");
     v.innerHTML = '<p class="vh">' + T.v[key][0] + '</p><p class="vs">' + T.v[key][1] + '</p>';
+    $("gkShop").hidden = !show;
+    document.querySelectorAll("#gkShop .amz-chip").forEach(function (c) { c.classList.toggle("on", show && r.limit >= +c.dataset.min && r.limit <= +c.dataset.max); });
     $("incNote").textContent = T.inc(months, income);
     // 寄付の内訳バー（上限額いっぱいに寄付した場合）
     var bar = $("gkBar");
