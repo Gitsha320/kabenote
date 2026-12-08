@@ -329,3 +329,10 @@ details.more[open] summary{margin-bottom:10px}
 .my-ls .my-note{background:none;padding:0;font-size:14px;line-height:1.8;color:var(--ink);margin:4px 0 2px}
 .my-ls .my-note::before{content:none}
 .my-ls .my-name{font-size:14px;color:var(--sub);font-weight:700}
+.my-link{display:grid;gap:2px;text-decoration:none;color:var(--ink);background:var(--paper);border:2px solid #F3B33D;border-radius:14px;padding:14px 44px 14px 16px;position:relative;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.my-link::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);font:800 26px var(--f-head);color:#C98A12}
+.my-link:hover{background:#FFF8E8}
+.my-link-k{font-size:12px;font-weight:700;color:#9A6200}
+.my-link b{font-family:var(--f-head);font-size:17px}
+.my-link-s{font-size:13px;color:var(--sub)}
+.crumb{margin:8px 0 0;font-size:13px}
