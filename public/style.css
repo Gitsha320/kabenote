@@ -336,3 +336,8 @@ details.more[open] summary{margin-bottom:10px}
 .my-link b{font-family:var(--f-head);font-size:17px}
 .my-link-s{font-size:13px;color:var(--sub)}
 .crumb{margin:8px 0 0;font-size:13px}
+.my-ph{display:block;position:relative;margin:-10px -14px 8px;border-radius:7px 7px 0 0;overflow:hidden;aspect-ratio:9/5;background:var(--c)}
+.my-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.my-ph small{position:absolute;right:6px;bottom:6px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);border-radius:4px;padding:0 6px}
+.my-ls .pk:has(.my-ph){border-top-width:0}
+.my-ls .pk:has(.my-ph) .pk-tag{margin-top:2px}
