@@ -341,3 +341,30 @@ details.more[open] summary{margin-bottom:10px}
 .my-ph small{position:absolute;right:6px;bottom:6px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);border-radius:4px;padding:0 6px}
 .my-ls .pk:has(.my-ph){border-top-width:0}
 .my-ls .pk:has(.my-ph) .pk-tag{margin-top:2px}
+
+/* ---------- 帰国のお金チェッカー ---------- */
+.ym{display:flex;gap:6px}
+.ym select,.kk-sel{font:500 16px var(--f-body);padding:7px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.kk-net .plus .v{color:var(--ok)}.kk-net .minus .v{color:var(--over)}
+.kk-bars{display:flex;flex-direction:column;gap:10px;margin:0}
+.kk-row{display:grid;grid-template-columns:11em 1fr auto;align-items:center;gap:10px;font-size:14px}
+.kk-row .kk-l{font-weight:600}
+.kk-row .kk-l small{display:block;font-weight:400;color:var(--sub);font-size:12px;line-height:1.4}
+.kk-track{display:block;height:18px;border-radius:9px;background:var(--bg);overflow:hidden}
+.kk-fill{display:block;height:100%;border-radius:9px;transition:width .25s}
+.kk-v{font:700 15px var(--f-num);font-variant-numeric:tabular-nums;min-width:7em;text-align:right}
+#b-first .kk-fill{background:var(--navy)}#b-back .kk-fill{background:var(--ok)}#b-rt .kk-fill{background:var(--over)}
+#b-rt .kk-v{color:var(--over)}
+.easy{border-left:5px solid var(--pen);background:var(--pen-soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.easy p{margin:0}.easy .easy-h{font-weight:700;color:var(--pen);font-size:13px;margin-bottom:4px}
+.kk-steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:st}
+.kk-steps li{position:relative;padding:0 0 16px 44px;counter-increment:st}
+.kk-steps li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--paper);font:700 15px var(--f-num);display:flex;align-items:center;justify-content:center}
+.kk-steps li::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--line)}
+.kk-steps li:last-child::after{display:none}
+.kk-steps li.pay::before{background:var(--over)}.kk-steps li.get::before{background:var(--ok)}
+.kk-steps b{display:block;font-size:15px}
+.kk-steps span{font-size:13.5px;color:var(--sub)}
+.kk-when{display:inline-block;font-size:12px;font-weight:700;color:var(--navy);background:var(--navy-soft);padding:1px 8px;border-radius:999px;margin-bottom:2px}
+.lang{font-size:13px;text-align:right;margin:0}
+@media (max-width:640px){.kk-row{grid-template-columns:1fr auto}.kk-row .kk-track{grid-column:1/-1;grid-row:2}.ym select{font-size:15px}}
