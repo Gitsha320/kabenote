@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>帰国のお金チェッカー｜脱退一時金と住民税の残りを計算 - かべノート</title>
+<meta name="description" content="日本で働いた外国籍の人が帰国するときに、年金の脱退一時金でいくら戻るか、20.42%引かれた税金が申告でいくら戻るか、帰国前に払う住民税の残りはいくらかを、働いた期間と月給から計算します。英語版もあります。登録不要。">
+<link rel="canonical" href="https://kabenote.com/kikoku/">
+<link rel="alternate" hreflang="ja" href="https://kabenote.com/kikoku/">
+<link rel="alternate" hreflang="en" href="https://kabenote.com/en/leaving-japan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="かべノート">
+<meta property="og:title" content="帰国のお金チェッカー｜脱退一時金と住民税の残り">
+<meta property="og:description" content="働いた期間と月給から、帰国で戻るお金と払うお金を計算。">
+<meta property="og:url" content="https://kabenote.com/kikoku/">
+<meta property="og:image" content="https://kabenote.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=IBM+Plex+Sans+JP:wght@400;600;700&family=Roboto+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G9E2BCB28E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G9E2BCB28E');
+</script>
+<meta name="google-adsense-account" content="ca-pub-1508866811434823">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true"><span></span><span></span><span></span></span>かべノート</a>
+    <nav class="tnav" aria-label="ツール"><a href="/">年収の壁</a><a href="/fukugyo/">副業20万円</a><a href="/furusato/">ふるさと納税</a><a href="/nencho/">年末調整</a></nav>
+  </header>
+
+  <p class="lang"><a href="/en/leaving-japan/" hreflang="en" lang="en">English</a></p>
+  <h1>帰国するとき、<br class="sp">戻るお金と払うお金は？</h1>
+  <p class="lead">日本で働いた外国籍の人が帰国するときは、<b>年金の脱退一時金</b>で戻ってくるお金と、<b>帰国前に払う住民税の残り</b>があります。働き始めた月・帰国する月・月給を入れると、両方の目安をまとめて計算します。外国籍の社員の帰国手続きを担当している人にも使ってもらえます。</p>
+
+  <div class="easy">
+    <p class="easy-h">やさしい にほんご</p>
+    <p>くにに かえるとき、ねんきん（年金）の おかねが もどります。でも、じゅうみんぜい（住民税）を はらう ひつようが あります。したに、にほんに きた つき・かえる つき・きゅうりょう を いれてください。</p>
+  </div>
+
+  <section class="card setup" aria-labelledby="in-h">
+    <h2 id="in-h">働いた期間と給料</h2>
+    <div class="form2">
+      <div class="fld"><span>日本で働き始めた月</span><span class="ym"><select id="ay" aria-label="働き始めた年"></select><select id="am" aria-label="働き始めた月"></select></span><small>会社の年金（厚生年金）に入った月です。</small></div>
+      <div class="fld"><span>帰国する（日本を出る）月</span><span class="ym"><select id="ly" aria-label="帰国する年"></select><select id="lm" aria-label="帰国する月"></select></span><small>予定でかまいません。</small></div>
+      <label class="fld"><span>月給（総支給額）</span><span class="yen"><input type="text" inputmode="numeric" id="pay">円</span><small>税金などが引かれる前の金額です。残業代は平均くらいで入れてください。</small></label>
+      <label class="fld"><span>ボーナス（1年の合計）</span><span class="yen"><input type="text" inputmode="numeric" id="bonus" placeholder="0">円</span><small>ない人は空欄のままで大丈夫です。</small></label>
+    </div>
+    <fieldset class="grp">
+      <legend>入っていた年金</legend>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="type" value="kosei" checked>厚生年金（会社の給料から引かれていた）</label>
+        <label><input type="radio" name="type" value="kokumin">国民年金（自分で払っていた）</label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="card summary kk-net" aria-labelledby="res-h">
+    <h2 id="res-h">帰国のお金（目安）</h2>
+    <div class="big one"><div class="plus"><span class="k">差し引きで手元に残る金額</span><span class="v" id="net">—</span></div></div>
+    <div class="kk-bars">
+      <div class="kk-row" id="b-first"><span class="kk-l">脱退一時金<small>帰国後に振り込まれる</small></span><span class="kk-track"><span class="kk-fill"></span></span><span class="kk-v">—</span></div>
+      <div class="kk-row" id="b-back"><span class="kk-l">申告で戻る税金<small>20.42%引かれた分</small></span><span class="kk-track"><span class="kk-fill"></span></span><span class="kk-v">—</span></div>
+      <div class="kk-row" id="b-rt"><span class="kk-l">住民税の残り<small>帰国前に払う</small></span><span class="kk-track"><span class="kk-fill"></span></span><span class="kk-v">—</span></div>
+    </div>
+    <p class="basis" id="basis"></p>
+    <details class="more">
+      <summary>計算の内訳を見る</summary>
+      <dl class="calc" id="detail"></dl>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="st-h">
+    <h2 id="st-h">帰国までの流れ</h2>
+    <ol class="kk-steps">
+      <li class="pay"><span class="kk-when">帰国の1か月前まで</span><b>住民税の残りを払う方法を決める</b><span>最後の給料からまとめて引いてもらうか、納税管理人（代わりに払ってくれる人）を決めて市区町村に届け出ます。</span></li>
+      <li><span class="kk-when">帰国の前</span><b>市区町村で転出届を出す</b><span>年金手帳（基礎年金番号がわかるもの）と、母国の銀行口座の情報も用意しておきます。</span></li>
+      <li class="get"><span class="kk-when">日本を出てから2年以内</span><b>脱退一時金を請求する</b><span>日本年金機構に郵送か電子申請で出します。振り込みまでは数か月かかります。</span></li>
+      <li class="get"><span class="kk-when">振り込みのあと</span><b>20.42%の税金を取り戻す</b><span>納税管理人が税務署に申告すると、引かれた税金の多くが戻ります（厚生年金の人だけ）。</span></li>
+    </ol>
+  </section>
+
+  <section class="explain">
+    <h2>脱退一時金とは</h2>
+    <p>日本の年金に6か月以上入っていた外国籍の人が、年金を受け取らずに帰国するときに請求できるお金です。払った保険料の全額ではなく、一部が戻ります。計算に使えるのは<b>最長60か月（5年）分</b>までです。</p>
+    <p>厚生年金の人は「平均の月給 × 支給率」で決まります。支給率は加入していた月数で変わり、3年なら3.3、5年以上なら5.5です。国民年金の人は、最後に払った年度の保険料で決まり、2026年度なら6か月で53,760円、60か月以上で537,600円です。</p>
+
+    <h3>20.42%の税金が戻るしくみ</h3>
+    <p>厚生年金の脱退一時金は、振り込まれる前に20.42%の所得税が引かれます。この税金は、日本を出る前に<b>納税管理人</b>を税務署に届けておき、あとで申告してもらうと戻ってきます。多くの人は、引かれた税金のほとんどが戻る計算になります。</p>
+
+    <h3>帰国前に住民税が残っている理由</h3>
+    <p>住民税は「前の年の収入」に対して、次の年の6月から1年かけて払うしくみです。そのため、たとえば3月に帰国する人は、前の年の収入にかかる住民税がまだ払い終わっていません。1月1日に日本に住んでいれば、その年の途中で帰国しても1年分がかかります。</p>
+    <p>来日1年目は住民税がかからず、2年目の6月から急に給料から引かれ始めるので、驚く人も多いんです。帰国前の残りは、最後の給料からまとめて引かれることがよくあります。</p>
+
+    <h3>注意しておきたいこと</h3>
+    <ul class="changes">
+      <li>脱退一時金を受け取ると、その期間は年金に入っていなかった扱いになります。母国と日本の間に社会保障協定がある場合は、受け取らずに期間を通算したほうがよいこともあります。</li>
+      <li>転出届を出さずに、再入国許可（みなし再入国を含む）で出国した場合は、許可の期限が過ぎるまで請求できません。</li>
+      <li>日本に住み続ける人は、2027年6月から国民健康保険料を滞納していると在留資格の更新が認められない方向で準備が進んでいます。住民税や保険料は早めに払っておきましょう。</li>
+    </ul>
+
+    <h3>この計算でわかること・わからないこと</h3>
+    <p class="note">脱退一時金は2026年4月時点の日本年金機構の計算方法、住民税は社会保険料を年収の15%、単身として見積もった目安です。住民税は市区町村によって少し変わります。正確な金額は、日本年金機構からの通知や、市区町村の納税通知書で確認してください。参考：<a href="https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html" rel="noopener" target="_blank">日本年金機構「脱退一時金の制度」</a>、<a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/individual-inhabitant-tax.html" rel="noopener" target="_blank">総務省「外国人の方の個人住民税について」</a></p>
+  </section>
+
+  <section class="card next" aria-labelledby="nx-h">
+    <h2 id="nx-h" class="nx-h">あわせて使える計算</h2>
+    <ul class="nx-ls"><li><a href="/nencho/"><b>2026年の年末調整</b><span>今年の減税分はいくら？</span></a></li><li><a href="/furusato/"><b>ふるさと納税の上限額</b><span>住民税を払っている年は外国籍でも使えます</span></a></li></ul>
+  </section>
+
+  <div class="ad" hidden></div>
+
+  <footer class="foot">
+    <span>計算結果は目安です。脱退一時金の支給率は2026年4月時点、住民税は単身・給与収入のみを想定しています。</span>
+    <span>情報確認日：2026年12月8日</span>
+    <span>当サイトは広告を含む場合があります。</span>
+    <span class="flinks"><a href="/">年収の壁トラッカー</a><a href="/fukugyo/">副業20万円トラッカー</a><a href="/furusato/">ふるさと納税の上限額</a><a href="/kikoku/">帰国のお金チェッカー</a><a href="/kiji/">解説記事</a><a href="/about/">運営者情報・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a></span>
+  </footer>
+</div>
+<script src="/kikoku.js"></script>
+</body>
+</html>

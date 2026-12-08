@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leaving Japan Money Calculator: Pension Refund and Residence Tax Left to Pay - Kabenote</title>
+<meta name="description" content="Leaving Japan? Enter when you started working and your monthly pay to see your pension refund (lump-sum withdrawal payment), the 20.42% tax you can get back, and the residence tax you still need to pay before you go. Free, no sign-up.">
+<link rel="canonical" href="https://kabenote.com/en/leaving-japan/">
+<link rel="alternate" hreflang="ja" href="https://kabenote.com/kikoku/">
+<link rel="alternate" hreflang="en" href="https://kabenote.com/en/leaving-japan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kabenote">
+<meta property="og:title" content="Leaving Japan Money Calculator">
+<meta property="og:description" content="Pension refund, tax back and residence tax left to pay, from your dates and monthly pay.">
+<meta property="og:url" content="https://kabenote.com/en/leaving-japan/">
+<meta property="og:image" content="https://kabenote.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=IBM+Plex+Sans+JP:wght@400;600;700&family=Roboto+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G9E2BCB28E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G9E2BCB28E');
+</script>
+<meta name="google-adsense-account" content="ca-pub-1508866811434823">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true"><span></span><span></span><span></span></span>Kabenote</a>
+    <nav class="tnav" aria-label="Language"><a href="/kikoku/" hreflang="ja" lang="ja">日本語</a><a href="/en/leaving-japan/" aria-current="page">English</a></nav>
+  </header>
+
+  <h1>Leaving Japan?<br class="sp"> What you get back and what you still owe</h1>
+  <p class="lead">When you leave Japan after working here, you can claim a <b>pension refund</b> (the lump-sum withdrawal payment). But you may also have <b>residence tax left to pay</b>. Enter when you started working, when you plan to leave, and your monthly pay to see both.</p>
+
+  <section class="card setup" aria-labelledby="in-h">
+    <h2 id="in-h">Your work period and pay</h2>
+    <div class="form2">
+      <div class="fld"><span>Month you started working in Japan</span><span class="ym"><select id="ay" aria-label="Start year"></select><select id="am" aria-label="Start month"></select></span><small>The month you joined your company's pension (kosei nenkin).</small></div>
+      <div class="fld"><span>Month you leave Japan</span><span class="ym"><select id="ly" aria-label="Leaving year"></select><select id="lm" aria-label="Leaving month"></select></span><small>Your plan is fine.</small></div>
+      <label class="fld"><span>Monthly pay (before tax)</span><span class="yen">¥<input type="text" inputmode="numeric" id="pay"></span><small>Gross pay on your payslip. Include your usual overtime.</small></label>
+      <label class="fld"><span>Bonus (total per year)</span><span class="yen">¥<input type="text" inputmode="numeric" id="bonus" placeholder="0"></span><small>Leave it empty if you don't get one.</small></label>
+    </div>
+    <fieldset class="grp">
+      <legend>Your pension</legend>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="type" value="kosei" checked>Employees' Pension (taken from your salary)</label>
+        <label><input type="radio" name="type" value="kokumin">National Pension (you paid it yourself)</label>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="card summary kk-net" aria-labelledby="res-h">
+    <h2 id="res-h">Your money when leaving (estimate)</h2>
+    <div class="big one"><div class="plus"><span class="k">What you keep in total</span><span class="v" id="net">—</span></div></div>
+    <div class="kk-bars">
+      <div class="kk-row" id="b-first"><span class="kk-l">Pension refund<small>paid after you leave</small></span><span class="kk-track"><span class="kk-fill"></span></span><span class="kk-v">—</span></div>
+      <div class="kk-row" id="b-back"><span class="kk-l">Tax you get back<small>from the 20.42% taken</small></span><span class="kk-track"><span class="kk-fill"></span></span><span class="kk-v">—</span></div>
+      <div class="kk-row" id="b-rt"><span class="kk-l">Residence tax left<small>pay before you leave</small></span><span class="kk-track"><span class="kk-fill"></span></span><span class="kk-v">—</span></div>
+    </div>
+    <p class="basis" id="basis"></p>
+    <details class="more">
+      <summary>See the breakdown</summary>
+      <dl class="calc" id="detail"></dl>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="st-h">
+    <h2 id="st-h">Steps before and after you leave</h2>
+    <ol class="kk-steps">
+      <li class="pay"><span class="kk-when">1 month before</span><b>Decide how to pay the residence tax left</b><span>Ask your company to take it from your last salary, or choose a tax representative (nouzei kanrinin) and tell your city office.</span></li>
+      <li><span class="kk-when">Before you leave</span><b>Submit a moving-out notice at your city office</b><span>Also prepare your pension number and your bank account details in your home country.</span></li>
+      <li class="get"><span class="kk-when">Within 2 years after leaving</span><b>Claim your pension refund</b><span>Send the form to the Japan Pension Service by mail or online. Payment takes a few months.</span></li>
+      <li class="get"><span class="kk-when">After the refund arrives</span><b>Get the 20.42% tax back</b><span>Your tax representative files a return at the tax office, and most of the tax comes back (Employees' Pension only).</span></li>
+    </ol>
+  </section>
+
+  <section class="explain">
+    <h2>What is the pension refund?</h2>
+    <p>If you paid into Japan's pension for 6 months or more and leave without getting a pension, you can claim the lump-sum withdrawal payment. You don't get everything back, only part of it. Up to <b>60 months (5 years)</b> count.</p>
+    <p>For Employees' Pension, the amount is your average monthly pay times a rate that depends on how long you paid. The rate is 3.3 for 3 years and 5.5 for 5 years or more. For National Pension, payments made in April 2026 to March 2027 give ¥53,760 for 6 months, up to ¥537,600 for 60 months or more.</p>
+
+    <h3>How you get the 20.42% tax back</h3>
+    <p>For Employees' Pension, 20.42% income tax is taken before the refund is paid. If you name a tax representative at the tax office before you leave, they can file a return for you later, and most people get almost all of that tax back.</p>
+
+    <h3>Why residence tax is still left when you leave</h3>
+    <p>Residence tax is charged on last year's income and paid from June over the next 12 months. So if you leave in March, you usually haven't finished paying it yet. If you lived in Japan on January 1, you owe the full year's tax even if you leave later that year.</p>
+    <p>In your first year in Japan there is no residence tax, so many people are surprised when it suddenly starts in June of their second year.</p>
+
+    <h3>Good to know</h3>
+    <ul class="changes">
+      <li>If you take the refund, that time no longer counts as pension time. If your country has a social security agreement with Japan, keeping the time may be better for you.</li>
+      <li>If you leave with a re-entry permit (including a special re-entry permit) and don't submit a moving-out notice, you can't claim until the permit expires.</li>
+      <li>For people staying in Japan: from June 2027, unpaid national health insurance is expected to block visa renewals.</li>
+    </ul>
+
+    <h3>About this calculator</h3>
+    <p class="note">The refund uses the Japan Pension Service method as of April 2026. Residence tax is a rough estimate for a single person, with social insurance at 15% of pay. Amounts vary slightly by city. Check your notice from the Japan Pension Service and your city's tax bill for exact numbers. Sources: <a href="https://www.nenkin.go.jp/international/japanese-system/withdrawalpayment/payment.html" rel="noopener" target="_blank">Japan Pension Service: Lump-sum Withdrawal Payments</a>, <a href="https://www.nta.go.jp/english/taxes/individual/12005.htm" rel="noopener" target="_blank">National Tax Agency: Income tax on lump-sum withdrawal payments</a></p>
+  </section>
+
+  <div class="ad" hidden></div>
+
+  <footer class="foot">
+    <span>Results are estimates. Refund rates as of April 2026. Residence tax assumes a single person with salary income only.</span>
+    <span>Last checked: December 8, 2026</span>
+    <span>This site may contain ads.</span>
+    <span class="flinks"><a href="/kikoku/" hreflang="ja">日本語版</a><a href="/about/">About / Contact (Japanese)</a><a href="/privacy/">Privacy policy (Japanese)</a></span>
+  </footer>
+</div>
+<script src="/kikoku.js"></script>
+</body>
+</html>
