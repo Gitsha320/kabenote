@@ -368,3 +368,20 @@ details.more[open] summary{margin-bottom:10px}
 .kk-when{display:inline-block;font-size:12px;font-weight:700;color:var(--navy);background:var(--navy-soft);padding:1px 8px;border-radius:999px;margin-bottom:2px}
 .lang{font-size:13px;text-align:right;margin:0}
 @media (max-width:640px){.kk-row{grid-template-columns:1fr auto}.kk-row .kk-track{grid-column:1/-1;grid-row:2}.ym select{font-size:15px}}
+
+/* ---------- 外国籍向けふるさと納税の計算 ---------- */
+.gk-bar{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.gk-track{display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--bg)}
+.gk-track span{display:block;height:100%}
+#gkSelf{background:var(--pen)}#gkBack{background:var(--ok)}
+.gk-leg{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--sub)}
+.gk-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:baseline}
+.gk-leg b{color:var(--ink);font-family:var(--f-num)}
+.gk-calc select:disabled{opacity:.45}
+.gk-shop{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}
+.gk-shop-h{margin:0;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.gk-btn{display:block;text-align:center;font-weight:700;text-decoration:none;border-radius:10px;padding:11px 12px}
+.gk-rak{background:#BF0000;color:#fff}
+.gk-rak:hover{filter:brightness(1.08)}
+.gk-sub{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.gk-shop.en .amz-chip.on::before{content:"Your range "}
