@@ -13,7 +13,7 @@
     safe: function (n) { return "Safer amount if your pay changes: <b>up to " + T.yen(n) + "</b>"; },
     inc: function (m, n, b) { return "Your 2026 pay: " + m + " months" + (b ? " plus part-time pay" : "") + ", about " + T.yen(n) + " in total."; },
     v: {
-      ok: ["You can use furusato nozei", "No sign-up needed. Just donate online up to this amount by December 31, 2026. You'll pay ¥2,000 yourself, and the rest comes off your taxes."],
+      ok: ["You can use furusato nozei", "No sign-up needed. Just donate online up to this amount by December 31, 2026. You pay the full amount when you donate. Later, everything above ¥2,000 comes back as lower tax."],
       next: ["You can use it. It comes off the residence tax you pay before leaving", "You'll still live in Japan on January 1, 2027, so your 2026 income is taxed. Your donation reduces that residence tax. Choose a tax representative before you leave."],
       leave: ["Don't donate this year", "If you leave Japan during 2026, there is no residence tax on your 2026 income, so your tax won't go down. You would pay almost the whole donation yourself."],
       low: ["Your tax won't go down", "With this pay, there is little or no residence tax to reduce. Any donation would mostly come out of your pocket."]
@@ -27,7 +27,7 @@
     safe: function (n) { return "給料が見込みとずれても超えにくい額：<b>" + T.yen(n) + "</b> まで"; },
     inc: function (m, n, b) { return "2026年に日本で受け取る給料：" + m + "か月分" + (b ? "＋アルバイト代" : "") + "、約" + T.yen(n) + "で計算しています。"; },
     v: {
-      ok: ["ふるさと納税ができます", "加入や申し込みはいりません。2026年12月31日までに、この金額までネットで寄付するだけです。自己負担は2,000円で、残りは税金から引かれます。"],
+      ok: ["ふるさと納税ができます", "加入や申し込みはいりません。2026年12月31日までに、この金額までネットで寄付するだけです。寄付するときは全額を自分で払い、あとで2,000円を超える分が、税金が安くなる形で戻ってきます。"],
       next: ["できます。帰国前に払う住民税から引かれます", "2027年1月1日もまだ日本に住んでいるので、2026年の収入に住民税がかかります。寄付の分はその住民税から引かれます。帰国前に納税管理人を決めておきましょう。"],
       leave: ["今年は寄付しないほうがいいです", "2026年中に帰国すると、2026年の収入に住民税がかかりません。税金が減らないので、寄付した分はほぼ全額が自己負担になります。"],
       low: ["寄付しても税金は減りません", "この給料だと、減らせる住民税がほとんどありません。寄付した分は、ほぼ自己負担になります。"]
