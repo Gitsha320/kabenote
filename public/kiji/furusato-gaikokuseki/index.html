@@ -73,9 +73,10 @@
 
     <section class="card setup gk-calc" aria-labelledby="gk-h">
       <h2 id="gk-h">外国籍の人向け　上限額の計算</h2>
-      <div class="fld"><span>日本で働き始めた月</span><span class="ym"><select id="ay" aria-label="働き始めた年"></select><select id="am" aria-label="働き始めた月"></select></span><small>2026年に来日した人は、その月からの給料で計算します。</small></div>
+      <div class="fld"><span>今の会社で働き始めた月</span><span class="ym"><select id="ay" aria-label="働き始めた年"></select><select id="am" aria-label="働き始めた月"></select></span><small>2026年に働き始めた人は、その月からの給料で計算します。</small></div>
       <div class="form2">
         <label class="fld"><span>月給（総支給額）</span><span class="yen"><input type="text" inputmode="numeric" id="pay">円</span><small>税金などが引かれる前の金額です。</small></label>
+        <label class="fld"><span>働き始める前のアルバイト代（2026年の分）</span><span class="yen"><input type="text" inputmode="numeric" id="baito" placeholder="0">円</span><small>留学生のときのアルバイトなど、2026年1月から受け取った分の合計です。</small></label>
         <label class="fld"><span>2026年のボーナス（合計）</span><span class="yen"><input type="text" inputmode="numeric" id="bonus" placeholder="0">円</span><small>ない人は空欄で大丈夫です。</small></label>
       </div>
       <fieldset class="grp"><legend>帰国の予定</legend><div class="seg"><label><input type="radio" name="plan" value="stay">日本で働き続ける</label><label><input type="radio" name="plan" value="next">2027年以降に帰国</label><label><input type="radio" name="plan" value="leave">2026年中に帰国</label><select id="lm" class="kk-sel" aria-label="帰国する月"></select></div></fieldset>
@@ -133,6 +134,7 @@
     <h2>来日1年目は、上限額が小さくなる</h2>
     <p>上限額は、その年に日本で受け取った給料で決まります。たとえば2026年4月に来日した人は、4月〜12月の9か月分の給料が年収になります。月給22万円なら年収は約198万円で、上限額は約1万2,000円です（独身・社会保険料は年収の15%で計算）。</p>
     <p>来日1年目は住民税が引かれていないので「払っていないから使えない」と思われがちですが、その年の収入には次の年に住民税がかかります。2027年1月1日に日本にいるなら、寄付できます。<a href="#gk-h">上の計算</a>で働き始めた年と月を選ぶと、自分の上限額がわかります。</p>
+    <p>留学生のときにアルバイトをしていて、2026年の途中から会社で働き始めた人は、<b>アルバイト代も2026年の収入に入ります</b>。計算の「働き始める前のアルバイト代」に合計を入れてください。アルバイト先からもらう源泉徴収票を今の会社に出すと、年末調整でまとめて計算してもらえます。</p>
 
     <h2>ワンストップ特例とは</h2>
     <p>ふるさと納税で税金を減らすには、ふつうは確定申告が必要です。ワンストップ特例は、<b>確定申告をしなくても済む方法</b>です。会社で年末調整を受けている人で、寄付先が5つの自治体以内なら使えます。</p>

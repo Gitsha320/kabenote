@@ -11,7 +11,7 @@
     zero: "¥0",
     mon: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
     safe: function (n) { return "Safer amount if your pay changes: <b>up to " + T.yen(n) + "</b>"; },
-    inc: function (m, n) { return "Your 2026 pay: " + m + " months, about " + T.yen(n) + " in total."; },
+    inc: function (m, n, b) { return "Your 2026 pay: " + m + " months" + (b ? " plus part-time pay" : "") + ", about " + T.yen(n) + " in total."; },
     v: {
       ok: ["You can use furusato nozei", "Donate up to this amount by December 31, 2026. You'll pay ¥2,000 yourself, and the rest comes off your taxes."],
       next: ["You can use it. It comes off the residence tax you pay before leaving", "You'll be in Japan on January 1, 2027, so your 2026 income is taxed. Your donation reduces that residence tax. Choose a tax representative before you leave."],
@@ -25,7 +25,7 @@
     zero: "0円",
     mon: null,
     safe: function (n) { return "給料が見込みとずれても超えにくい額：<b>" + T.yen(n) + "</b> まで"; },
-    inc: function (m, n) { return "2026年に日本で受け取る給料：" + m + "か月分、約" + T.yen(n) + "で計算しています。"; },
+    inc: function (m, n, b) { return "2026年に日本で受け取る給料：" + m + "か月分" + (b ? "＋アルバイト代" : "") + "、約" + T.yen(n) + "で計算しています。"; },
     v: {
       ok: ["ふるさと納税ができます", "2026年12月31日までに、この金額まで寄付できます。自己負担は2,000円で、残りは税金から引かれます。"],
       next: ["できます。帰国前に払う住民税から引かれます", "2027年1月1日に日本にいるので、2026年の収入に住民税がかかります。寄付の分はその住民税から引かれます。帰国前に納税管理人を決めておきましょう。"],
@@ -66,7 +66,7 @@
   }
 
   // ---------- state ----------
-  var D = { ay: 2024, am: 4, pay: 220000, bonus: 0, plan: "stay", lm: 12, sp: false, dep: 0 };
+  var D = { ay: 2024, am: 4, pay: 220000, baito: 0, bonus: 0, plan: "stay", lm: 12, sp: false, dep: 0 };
   var S = (function () { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.pay === "number" && s.ay) return Object.assign({}, D, s); } catch (e) {} return Object.assign({}, D); })();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function num(str) { var d = String(str == null ? "" : str).replace(/[^\d]/g, ""); return d ? Math.min(parseInt(d, 10), 99999999) : 0; }
@@ -77,7 +77,7 @@
     var start = S.ay === YEAR ? S.am : 1;
     var end = S.plan === "leave" ? Math.max(start - 1, S.lm - 1) : 12; // 帰国する月の給料は数えない目安
     var months = Math.max(0, end - start + 1);
-    var income = S.pay * months + S.bonus;
+    var income = S.pay * months + S.bonus + (S.baito || 0);
     var r = compute(income, S.sp, S.dep);
     $("lm").disabled = S.plan !== "leave";
     var key = S.plan === "leave" ? "leave" : r.limit <= 2000 ? "low" : S.plan === "next" ? "next" : "ok";
@@ -89,7 +89,7 @@
     v.innerHTML = '<p class="vh">' + T.v[key][0] + '</p><p class="vs">' + T.v[key][1] + '</p>';
     $("gkShop").hidden = !show;
     document.querySelectorAll("#gkShop .amz-chip").forEach(function (c) { c.classList.toggle("on", show && r.limit >= +c.dataset.min && r.limit <= +c.dataset.max); });
-    $("incNote").textContent = T.inc(months, income);
+    $("incNote").textContent = T.inc(months, income, S.baito);
     // 寄付の内訳バー（上限額いっぱいに寄付した場合）
     var bar = $("gkBar");
     bar.hidden = !show;
@@ -119,11 +119,11 @@
   }
   radios("plan", "plan"); radios("sp", "sp", function (v) { return v === "true"; });
   $("ay").value = S.ay; $("am").value = S.am;
-  $("ay").addEventListener("change", function (e) { S.ay = +e.target.value; render(); }); $("lm").value = S.lm; $("pay").value = fmt(S.pay); $("bonus").value = fmt(S.bonus); $("dep").value = S.dep;
+  $("ay").addEventListener("change", function (e) { S.ay = +e.target.value; render(); }); $("lm").value = S.lm; $("pay").value = fmt(S.pay); $("bonus").value = fmt(S.bonus); $("baito").value = fmt(S.baito); $("dep").value = S.dep;
   $("am").addEventListener("change", function (e) { S.am = +e.target.value; render(); });
   $("lm").addEventListener("change", function (e) { S.lm = +e.target.value; render(); });
   $("dep").addEventListener("input", function (e) { S.dep = Math.max(0, Math.min(9, parseInt(e.target.value, 10) || 0)); render(); });
-  ["pay", "bonus"].forEach(function (k) {
+  ["pay", "bonus", "baito"].forEach(function (k) {
     $(k).addEventListener("input", function (e) { S[k] = num(e.target.value); render(); });
     $(k).addEventListener("blur", function (e) { e.target.value = fmt(S[k]); });
   });
