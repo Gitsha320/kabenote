@@ -40,9 +40,51 @@
     <h1>Furusato nozei for foreign residents: can you do it?</h1>
     <p class="klead">If you work in Japan and pay residence tax, you can use furusato nozei, whatever your nationality. But if you plan to leave Japan, donating in the wrong year means you pay almost the full amount yourself. This page also covers your first year in Japan and the documents for the one-stop exception.</p>
 
+    <h2>What is furusato nozei?</h2>
+    <p>Furusato nozei ("hometown tax") lets you donate to any city or town in Japan. You get a thank-you gift, and your taxes go down by the amount you donated minus ¥2,000. It has "tax" in the name, but it's really a donation.</p>
+    <div class="kfig"><svg viewBox="0 0 640 330" role="img" aria-label="Where the money goes when you donate 30,000 yen" style="width:100%;height:auto;max-width:640px">
+  <defs><marker id="arf1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+  <g style="color:var(--sub)" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#arf1)">
+    <path d="M250 60 H330 V110 H352"/><path d="M250 60 H330 V215 H352"/>
+  </g>
+  <g font-size="22" text-anchor="middle" style="font-family:var(--f-body)">
+    <rect x="20" y="22" width="230" height="76" rx="12" fill="var(--navy)"/>
+    <text x="135" y="68" fill="var(--paper)" font-weight="700">Donate ¥30,000</text>
+    <rect x="355" y="72" width="265" height="80" rx="12" fill="var(--near-bg)" stroke="var(--near)" stroke-width="2"/>
+    <text x="487" y="106" fill="var(--ink)" font-weight="700">You get a gift</text>
+    <text x="487" y="136" fill="var(--sub)" font-size="20">worth up to 30%</text>
+    <rect x="355" y="176" width="265" height="80" rx="12" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/>
+    <text x="487" y="210" fill="var(--ok)" font-weight="700">Tax down by ¥28,000</text>
+    <text x="487" y="240" fill="var(--sub)" font-size="20">income + residence tax</text>
+    <rect x="20" y="276" width="600" height="48" rx="12" fill="var(--pen-soft)" stroke="var(--pen)" stroke-width="2"/>
+    <text x="320" y="308" fill="var(--ink)" font-weight="700">You really pay just ¥2,000</text>
+  </g>
+</svg></div>
+    <p>For example, if you donate ¥30,000, your taxes go down by ¥28,000 and you also get a gift. But this only works up to your <b>limit</b>. Anything above it comes out of your pocket. Your limit depends on your pay and your family.</p>
+
     <h2>Who can use it: people who pay residence tax</h2>
     <p>With furusato nozei, the part of your donation above ¥2,000 comes off your income tax and residence tax. There is no nationality rule. If you have a residence card, work in Japan and residence tax is taken from your salary, it works the same as for Japanese people.</p>
     <p>If you don't pay residence tax, your taxes don't go down, and the whole donation comes out of your pocket.</p>
+
+    <section class="card setup gk-calc" aria-labelledby="gk-h">
+      <h2 id="gk-h">Furusato nozei limit for foreign residents</h2>
+      <fieldset class="grp"><legend>You started working in Japan</legend><div class="seg"><label><input type="radio" name="arr" value="before">In 2025 or before</label><label><input type="radio" name="arr" value="y2026">In 2026</label><select id="am" class="kk-sel" aria-label="Start month"></select></div></fieldset>
+      <div class="form2">
+        <label class="fld"><span>Monthly pay (before tax)</span><span class="yen">¥<input type="text" inputmode="numeric" id="pay"></span><small>Gross pay on your payslip.</small></label>
+        <label class="fld"><span>2026 bonus (total)</span><span class="yen">¥<input type="text" inputmode="numeric" id="bonus" placeholder="0"></span><small>Leave it empty if you don't get one.</small></label>
+      </div>
+      <fieldset class="grp"><legend>Your plans</legend><div class="seg"><label><input type="radio" name="plan" value="stay">Staying in Japan</label><label><input type="radio" name="plan" value="next">Leaving in 2027 or later</label><label><input type="radio" name="plan" value="leave">Leaving in 2026</label><select id="lm" class="kk-sel" aria-label="Leaving month"></select></div></fieldset>
+      <fieldset class="grp"><legend>Dependents (registered with your company)</legend><div class="seg"><label><input type="radio" name="sp" value="false">No dependent spouse</label><label><input type="radio" name="sp" value="true">Dependent spouse</label></div>
+        <label class="fld sm"><span>Other dependents (16 or older)</span><input type="number" min="0" max="9" id="dep" value="0"></label>
+        <small class="note">Count family in your home country only if you get the deduction (you gave your company proof of support).</small></fieldset>
+      <div class="big one"><div><span class="k">Your 2026 donation limit (estimate)</span><span class="v" id="limit">—</span></div></div>
+      <p class="basis" id="safe"></p>
+      <div class="verdict" id="verdict"></div>
+      <div class="gk-bar" id="gkBar"><div class="gk-track"><span id="gkSelf"></span><span id="gkBack"></span></div>
+        <div class="gk-leg"><span><i style="background:var(--pen)"></i>You pay <b>¥2,000</b></span><span><i style="background:var(--ok)"></i>Comes off your tax <b id="gkBackV"></b></span><span>Gifts worth up to <b id="gkGift"></b></span></div></div>
+      <p class="basis" id="incNote"></p>
+      <details class="more"><summary>See the breakdown</summary><dl class="calc" id="detail"></dl></details>
+    </section>
 
     <h2>Leaving Japan this year? Don't donate</h2>
     <p>This is the big one. Furusato nozei mainly lowers <b>next year's residence tax</b>.</p>
@@ -79,11 +121,35 @@
 </table></div>
 
     <h2>Your first year: a smaller limit</h2>
-    <p>Your limit depends on the salary you got in Japan that year. If you arrived in April 2026, only April to December counts. With ¥220,000 a month, that's about ¥1.98 million, and your limit is about ¥15,000 (single, with social insurance at 15% of pay).</p>
-    <p>You don't pay residence tax in your first year, so many people think they can't use furusato nozei. But your first-year income is taxed the next year. If you'll be in Japan on January 1, 2027, you can donate. You can check your limit with our <a href="/furusato/">furusato nozei limit calculator</a> (Japanese only for now).</p>
+    <p>Your limit depends on the salary you got in Japan that year. If you arrived in April 2026, only April to December counts. With ¥220,000 a month, that's about ¥1.98 million, and your limit is about ¥12,000 (single, with social insurance at 15% of pay).</p>
+    <p>You don't pay residence tax in your first year, so many people think they can't use furusato nozei. But your first-year income is taxed the next year. If you'll be in Japan on January 1, 2027, you can donate. Choose "In 2026" and your start month in the <a href="#gk-h">calculator above</a> to see your limit.</p>
 
-    <h2>Documents for the one-stop exception</h2>
-    <p>If you're an employee and don't file a tax return, you can use the one-stop exception. Send the application form and ID copies to each city you donated to, so they arrive by January 10 of the next year.</p>
+    <h2>What is the one-stop exception?</h2>
+    <p>Normally you need to file a tax return to get the tax reduction. The one-stop exception lets you <b>skip the tax return</b>. You can use it if your company does your year-end tax adjustment and you donate to 5 cities or fewer.</p>
+    <div class="kfig"><svg viewBox="0 0 640 400" role="img" aria-label="How the one-stop exception works" style="width:100%;height:auto;max-width:640px">
+  <g font-size="22" style="font-family:var(--f-body)">
+    <rect x="10" y="10" width="620" height="80" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="50" cy="50" r="22" fill="var(--navy)"/><text x="50" y="58" fill="var(--paper)" text-anchor="middle" font-weight="700">1</text>
+    <text x="90" y="44" fill="var(--ink)" font-weight="700">Donate</text>
+    <text x="90" y="74" fill="var(--sub)" font-size="20">by December 31</text>
+    <rect x="10" y="108" width="620" height="80" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="50" cy="148" r="22" fill="var(--navy)"/><text x="50" y="156" fill="var(--paper)" text-anchor="middle" font-weight="700">2</text>
+    <text x="90" y="142" fill="var(--ink)" font-weight="700">Send the form and ID copies to each city</text>
+    <text x="90" y="172" fill="var(--sub)" font-size="20">arrive by January 10</text>
+    <rect x="10" y="206" width="620" height="80" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="50" cy="246" r="22" fill="var(--navy)"/><text x="50" y="254" fill="var(--paper)" text-anchor="middle" font-weight="700">3</text>
+    <text x="90" y="240" fill="var(--ink)" font-weight="700">The city tells your local city office</text>
+    <text x="90" y="270" fill="var(--sub)" font-size="20">nothing for you to do</text>
+    <rect x="10" y="304" width="620" height="80" rx="12" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/>
+    <circle cx="50" cy="344" r="22" fill="var(--navy)"/><text x="50" y="352" fill="var(--paper)" text-anchor="middle" font-weight="700">4</text>
+    <text x="90" y="338" fill="var(--ink)" font-weight="700">Your residence tax goes down</text>
+    <text x="90" y="368" fill="var(--sub)" font-size="20">from June, taken from salary</text>
+  </g>
+</svg></div>
+    <p>With this method, the whole reduction comes off next year's residence tax. If the residence tax on your payslip goes down from June, it worked.</p>
+
+    <h3>ID documents for foreign residents</h3>
+    <p>Send a copy of one of these with the form.</p>
     <div class="ftw"><table class="ftbl">
 <caption>ID for the one-stop exception</caption>
 <thead><tr><th scope="col">What you have</th><th scope="col">What to send</th></tr></thead>
@@ -111,5 +177,6 @@
     <span class="flinks"><a href="/en/leaving-japan/">Leaving Japan calculator</a><a href="/about/">About / Contact (Japanese)</a><a href="/privacy/">Privacy policy (Japanese)</a></span>
   </footer>
 </div>
+<script src="/furusato-gk.js"></script>
 </body>
 </html>

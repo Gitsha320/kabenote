@@ -45,9 +45,51 @@
       <p>にほんで じゅうみんぜい（住民税）を はらっている ひとは、ふるさとのうぜいが できます。でも、ことし くにに かえる ひとは、しないほうが いいです。ぜいきんが へらないので、そんを します。</p>
     </div>
 
+    <h2>ふるさと納税とは</h2>
+    <p>ふるさと納税は、好きな自治体（市や町）に寄付すると、お礼の品（返礼品）がもらえて、寄付した額から2,000円を引いた分だけ税金が安くなるしくみです。名前に「納税」とついていますが、実際は寄付なんです。</p>
+    <div class="kfig"><svg viewBox="0 0 640 330" role="img" aria-label="3万円寄付したときのお金の流れ" style="width:100%;height:auto;max-width:640px">
+  <defs><marker id="arf1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+  <g style="color:var(--sub)" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#arf1)">
+    <path d="M250 60 H330 V110 H352"/><path d="M250 60 H330 V215 H352"/>
+  </g>
+  <g font-size="22" text-anchor="middle" style="font-family:var(--f-body)">
+    <rect x="20" y="22" width="230" height="76" rx="12" fill="var(--navy)"/>
+    <text x="135" y="68" fill="var(--paper)" font-weight="700">寄付 30,000円</text>
+    <rect x="355" y="72" width="265" height="80" rx="12" fill="var(--near-bg)" stroke="var(--near)" stroke-width="2"/>
+    <text x="487" y="106" fill="var(--ink)" font-weight="700">返礼品がもらえる</text>
+    <text x="487" y="136" fill="var(--sub)" font-size="20">寄付額の3割まで</text>
+    <rect x="355" y="176" width="265" height="80" rx="12" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/>
+    <text x="487" y="210" fill="var(--ok)" font-weight="700">税金が28,000円減る</text>
+    <text x="487" y="240" fill="var(--sub)" font-size="20">所得税と次の年の住民税</text>
+    <rect x="20" y="276" width="600" height="48" rx="12" fill="var(--pen-soft)" stroke="var(--pen)" stroke-width="2"/>
+    <text x="320" y="308" fill="var(--ink)" font-weight="700">自分で払うのは実質2,000円</text>
+  </g>
+</svg></div>
+    <p>たとえば3万円寄付すると、2万8,000円分の税金が減って、返礼品も受け取れます。ただし、税金が減るのは<b>上限額</b>まで。上限を超えた分は自己負担になります。上限額は、給料や家族の人数で決まります。</p>
+
     <h2>ふるさと納税ができるのは、住民税を払っている人</h2>
     <p>ふるさと納税は、寄付した金額のうち2,000円を超える分が、所得税と住民税から引かれるしくみです。国籍の条件はありません。在留カードを持って日本で働き、給料から住民税が引かれている人なら、日本人と同じように使えます。</p>
     <p>反対に、住民税がかかっていない人は、寄付しても税金が減りません。寄付は全額が自己負担になります。</p>
+
+    <section class="card setup gk-calc" aria-labelledby="gk-h">
+      <h2 id="gk-h">外国籍の人向け　上限額の計算</h2>
+      <fieldset class="grp"><legend>日本で働き始めたのは</legend><div class="seg"><label><input type="radio" name="arr" value="before">2025年以前</label><label><input type="radio" name="arr" value="y2026">2026年</label><select id="am" class="kk-sel" aria-label="働き始めた月"></select></div></fieldset>
+      <div class="form2">
+        <label class="fld"><span>月給（総支給額）</span><span class="yen"><input type="text" inputmode="numeric" id="pay">円</span><small>税金などが引かれる前の金額です。</small></label>
+        <label class="fld"><span>2026年のボーナス（合計）</span><span class="yen"><input type="text" inputmode="numeric" id="bonus" placeholder="0">円</span><small>ない人は空欄で大丈夫です。</small></label>
+      </div>
+      <fieldset class="grp"><legend>帰国の予定</legend><div class="seg"><label><input type="radio" name="plan" value="stay">日本で働き続ける</label><label><input type="radio" name="plan" value="next">2027年以降に帰国</label><label><input type="radio" name="plan" value="leave">2026年中に帰国</label><select id="lm" class="kk-sel" aria-label="帰国する月"></select></div></fieldset>
+      <fieldset class="grp"><legend>扶養している家族（会社に届けている人）</legend><div class="seg"><label><input type="radio" name="sp" value="false">配偶者は扶養していない</label><label><input type="radio" name="sp" value="true">配偶者を扶養している</label></div>
+        <label class="fld sm"><span>そのほかの扶養家族（16歳以上）</span><input type="number" min="0" max="9" id="dep" value="0"></label>
+        <small class="note">母国の家族は、送金の記録などを会社に出して控除を受けている場合だけ数えてください。</small></fieldset>
+      <div class="big one"><div><span class="k">2026年に寄付できる上限額（目安）</span><span class="v" id="limit">—</span></div></div>
+      <p class="basis" id="safe"></p>
+      <div class="verdict" id="verdict"></div>
+      <div class="gk-bar" id="gkBar"><div class="gk-track"><span id="gkSelf"></span><span id="gkBack"></span></div>
+        <div class="gk-leg"><span><i style="background:var(--pen)"></i>自己負担 <b>2,000円</b></span><span><i style="background:var(--ok)"></i>税金から引かれる <b id="gkBackV"></b></span><span>返礼品は最大 <b id="gkGift"></b> 分</span></div></div>
+      <p class="basis" id="incNote"></p>
+      <details class="more"><summary>計算の内訳を見る</summary><dl class="calc" id="detail"></dl></details>
+    </section>
 
     <h2>今年のうちに帰国する人は、寄付しないほうがいい</h2>
     <p>いちばん気をつけたいのがここです。ふるさと納税で減るのは、おもに<b>次の年の住民税</b>なんです。</p>
@@ -84,11 +126,35 @@
 </table></div>
 
     <h2>来日1年目は、上限額が小さくなる</h2>
-    <p>上限額は、その年に日本で受け取った給料で決まります。たとえば2026年4月に来日した人は、4月〜12月の9か月分の給料が年収になります。月給22万円なら年収は約198万円で、上限額は約1万5,000円です（独身・社会保険料は年収の15%で計算）。</p>
-    <p>来日1年目は住民税が引かれていないので「払っていないから使えない」と思われがちですが、その年の収入には次の年に住民税がかかります。2027年1月1日に日本にいるなら、寄付できます。自分の上限額は<a href="/furusato/">ふるさと納税の上限額シミュレーター</a>で計算できます。</p>
+    <p>上限額は、その年に日本で受け取った給料で決まります。たとえば2026年4月に来日した人は、4月〜12月の9か月分の給料が年収になります。月給22万円なら年収は約198万円で、上限額は約1万2,000円です（独身・社会保険料は年収の15%で計算）。</p>
+    <p>来日1年目は住民税が引かれていないので「払っていないから使えない」と思われがちですが、その年の収入には次の年に住民税がかかります。2027年1月1日に日本にいるなら、寄付できます。<a href="#gk-h">上の計算</a>で「2026年」と来日した月を選ぶと、自分の上限額がわかります。</p>
 
-    <h2>ワンストップ特例に出す書類</h2>
-    <p>確定申告をしない会社員なら、ワンストップ特例が使えます。寄付先の自治体に、申請書と本人確認の書類を送ります（寄付した次の年の1月10日必着）。外国籍の人の場合は、次のどちらかです。</p>
+    <h2>ワンストップ特例とは</h2>
+    <p>ふるさと納税で税金を減らすには、ふつうは確定申告が必要です。ワンストップ特例は、<b>確定申告をしなくても済む方法</b>です。会社で年末調整を受けている人で、寄付先が5つの自治体以内なら使えます。</p>
+    <div class="kfig"><svg viewBox="0 0 640 400" role="img" aria-label="ワンストップ特例の流れ" style="width:100%;height:auto;max-width:640px">
+  <g font-size="22" style="font-family:var(--f-body)">
+    <rect x="10" y="10" width="620" height="80" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="50" cy="50" r="22" fill="var(--navy)"/><text x="50" y="58" fill="var(--paper)" text-anchor="middle" font-weight="700">1</text>
+    <text x="90" y="44" fill="var(--ink)" font-weight="700">寄付する</text>
+    <text x="90" y="74" fill="var(--sub)" font-size="20">12月31日まで</text>
+    <rect x="10" y="108" width="620" height="80" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="50" cy="148" r="22" fill="var(--navy)"/><text x="50" y="156" fill="var(--paper)" text-anchor="middle" font-weight="700">2</text>
+    <text x="90" y="142" fill="var(--ink)" font-weight="700">申請書と本人確認書類を寄付先に送る</text>
+    <text x="90" y="172" fill="var(--sub)" font-size="20">次の年の1月10日必着</text>
+    <rect x="10" y="206" width="620" height="80" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="50" cy="246" r="22" fill="var(--navy)"/><text x="50" y="254" fill="var(--paper)" text-anchor="middle" font-weight="700">3</text>
+    <text x="90" y="240" fill="var(--ink)" font-weight="700">寄付先から、住んでいる市区町村に連絡が行く</text>
+    <text x="90" y="270" fill="var(--sub)" font-size="20">自分ですることはありません</text>
+    <rect x="10" y="304" width="620" height="80" rx="12" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="2"/>
+    <circle cx="50" cy="344" r="22" fill="var(--navy)"/><text x="50" y="352" fill="var(--paper)" text-anchor="middle" font-weight="700">4</text>
+    <text x="90" y="338" fill="var(--ink)" font-weight="700">6月からの住民税が減る</text>
+    <text x="90" y="368" fill="var(--sub)" font-size="20">給料から引かれる額が下がる</text>
+  </g>
+</svg></div>
+    <p>この方法だと、所得税の分もまとめて次の年の住民税から引かれます。給料明細で住民税の額が下がっていれば、きちんと反映されています。</p>
+
+    <h3>外国籍の人が送る本人確認書類</h3>
+    <p>申請書と一緒に、次のどちらかのコピーを送ります。</p>
     <div class="ftw"><table class="ftbl">
 <caption>ワンストップ特例の本人確認書類</caption>
 <thead><tr><th scope="col">持っているもの</th><th scope="col">送るもの</th></tr></thead>
@@ -117,5 +183,6 @@
     <span class="flinks"><a href="/">年収の壁トラッカー</a><a href="/fukugyo/">副業20万円トラッカー</a><a href="/furusato/">ふるさと納税の上限額</a><a href="/nencho/">年末調整の減税額</a><a href="/kikoku/">帰国のお金チェッカー</a><a href="/kiji/">解説記事</a><a href="/about/">運営者情報・お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a></span>
   </footer>
 </div>
+<script src="/furusato-gk.js"></script>
 </body>
 </html>
