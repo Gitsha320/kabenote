@@ -77,7 +77,7 @@ def furusato():
     s = s.replace('<!--slot:furutop-->', '<!--slot:furutop-->' + top, 1)
     # 記事末尾：返礼品の一覧と、楽天ふるさと納税へのリンク
     li = ''.join(
-        f'<li class="pk {c}"><span class="pk-tag">{tag}</span><a href="{html.escape(ITEMS[i]["url"])}" rel="nofollow sponsored noopener" target="_blank">{name}</a>'
+        f'<li class="pk {c}"><img class="pk-img" src="{html.escape(ITEMS[i]["img"].replace("_ex=64x64", "_ex=128x128"))}" width="80" height="80" alt="" loading="lazy"><span class="pk-tag">{tag}</span><a href="{html.escape(ITEMS[i]["url"])}" rel="nofollow sponsored noopener" target="_blank">{name}</a>'
         f'<span class="pk-amt">寄付額 {yen(ITEMS[i]["price"])}<small>（{jdate(ITEMS[i]["at"])}時点）</small></span><span class="pk-note">{note}</span></li>'
         for i, name, tag, c, note in PICKS)
     px = ITEMS[PICKS[0][0]]['px']
