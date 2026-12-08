@@ -66,19 +66,20 @@
   }
 
   // ---------- state ----------
-  var D = { arr: "before", am: 4, pay: 220000, bonus: 0, plan: "stay", lm: 12, sp: false, dep: 0 };
-  var S = (function () { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.pay === "number") return Object.assign({}, D, s); } catch (e) {} return Object.assign({}, D); })();
+  var D = { ay: 2024, am: 4, pay: 220000, bonus: 0, plan: "stay", lm: 12, sp: false, dep: 0 };
+  var S = (function () { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.pay === "number" && s.ay) return Object.assign({}, D, s); } catch (e) {} return Object.assign({}, D); })();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function num(str) { var d = String(str == null ? "" : str).replace(/[^\d]/g, ""); return d ? Math.min(parseInt(d, 10), 99999999) : 0; }
   function fmt(n) { return n ? n.toLocaleString(EN ? "en-US" : "ja-JP") : ""; }
 
   function render() {
-    var start = S.arr === "y2026" ? S.am : 1;
+    if (S.ay > YEAR) { S.ay = YEAR; }
+    var start = S.ay === YEAR ? S.am : 1;
     var end = S.plan === "leave" ? Math.max(start - 1, S.lm - 1) : 12; // 帰国する月の給料は数えない目安
     var months = Math.max(0, end - start + 1);
     var income = S.pay * months + S.bonus;
     var r = compute(income, S.sp, S.dep);
-    $("am").disabled = S.arr !== "y2026"; $("lm").disabled = S.plan !== "leave";
+    $("lm").disabled = S.plan !== "leave";
     var key = S.plan === "leave" ? "leave" : r.limit <= 2000 ? "low" : S.plan === "next" ? "next" : "ok";
     var show = key === "ok" || key === "next";
     $("limit").textContent = show ? T.about(r.limit) : T.zero;
@@ -105,15 +106,18 @@
   }
 
   function monthOpts(sel) { for (var m = 1; m <= 12; m++) { var o = document.createElement("option"); o.value = m; o.textContent = EN ? T.mon[m - 1] + " 2026" : "2026年" + m + "月"; sel.appendChild(o); } }
-  monthOpts($("am")); monthOpts($("lm"));
+  monthOpts($("lm"));
+  for (var y = YEAR; y >= YEAR - 20; y--) { var o = document.createElement("option"); o.value = y; o.textContent = EN ? y : y + "年"; $("ay").appendChild(o); }
+  for (var m = 1; m <= 12; m++) { var o2 = document.createElement("option"); o2.value = m; o2.textContent = EN ? T.mon[m - 1] : m + "月"; $("am").appendChild(o2); }
   function radios(name, key, conv) {
     document.querySelectorAll('input[name="' + name + '"]').forEach(function (x) {
       x.checked = String(S[key]) === x.value;
       x.addEventListener("change", function () { S[key] = conv ? conv(x.value) : x.value; render(); });
     });
   }
-  radios("arr", "arr"); radios("plan", "plan"); radios("sp", "sp", function (v) { return v === "true"; });
-  $("am").value = S.am; $("lm").value = S.lm; $("pay").value = fmt(S.pay); $("bonus").value = fmt(S.bonus); $("dep").value = S.dep;
+  radios("plan", "plan"); radios("sp", "sp", function (v) { return v === "true"; });
+  $("ay").value = S.ay; $("am").value = S.am;
+  $("ay").addEventListener("change", function (e) { S.ay = +e.target.value; render(); }); $("lm").value = S.lm; $("pay").value = fmt(S.pay); $("bonus").value = fmt(S.bonus); $("dep").value = S.dep;
   $("am").addEventListener("change", function (e) { S.am = +e.target.value; render(); });
   $("lm").addEventListener("change", function (e) { S.lm = +e.target.value; render(); });
   $("dep").addEventListener("input", function (e) { S.dep = Math.max(0, Math.min(9, parseInt(e.target.value, 10) || 0)); render(); });
