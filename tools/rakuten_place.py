@@ -131,6 +131,7 @@ def furusato_kiji():
                               ('kiji/furusato-nenshu-1000man/index.html', 'furu1000', '<div class="kcta"><p>自分の年収・家族構成・副業・iDeCoを入れて'),
                               ('kiji/furusato-koujo-hanei-jiki/index.html', 'furukj', '<div class="kcta"><p>寄付できる上限額'),
                               ('kiji/furusato-henreihin-mokuhyo/index.html', 'furuhr', '<div class="kcta"><p>自分の上限額は、年収と家族構成から'),
+                              ('kiji/furusato-nenmatsu-kigen/index.html', 'furudl', '<div class="kcta"><p>寄付できる上限額は、年収と家族構成から計算できます。冬'),
                               ('kiji/furusato-gaikokuseki/index.html', 'furugk', '<div class="kcta"><p>ふるさと納税の上限額は、日本人と同じ計算')]:
         f = os.path.join(PUB, path); s = clean(open(f, encoding='utf-8').read())
         b = aside(key, 'ふるさと納税をするなら12月31日まで' if key in ('furunc', 'furunk') else '上限額がわかったら、寄付先を選ぶ',
